@@ -6,17 +6,18 @@
 -- 1) Preview current values (before changes)
 SELECT `ID`, `DefaultValue`, `Comment`
 FROM `world_state`
-WHERE `ID` IN (17742, 18233, 18448, 22847, 29511, 29512, 29609, 30924, 31021, 31023, 31024, 31025)
+WHERE `ID` IN (17742, 18233, 18448, 21379, 22847, 29511, 29512, 29609, 30924, 31021, 31023, 31024, 31025)
 ORDER BY `ID`;
 
 -- 2) Re-apply the full Midnight/Journeys state bundle
 DELETE FROM `world_state`
-WHERE `ID` IN (17742, 18233, 18448, 22847, 29511, 29512, 29609, 30924, 31021, 31023, 31024, 31025);
+WHERE `ID` IN (17742, 18233, 18448, 21379, 22847, 29511, 29512, 29609, 30924, 31021, 31023, 31024, 31025);
 
 INSERT INTO `world_state` (`ID`, `DefaultValue`, `MapIDs`, `AreaIDs`, `ScriptName`, `Comment`) VALUES
 (17742, 2, NULL, NULL, '', 'Season sub-index - sniff: 2'),
 (18233, 1, NULL, NULL, '', 'Season lock state for Midnight-era client snapshots (66709).'),
 (18448, 1, NULL, NULL, '', 'Expansion season index - sniff: 1 (Midnight).'),
+(21379, 39, NULL, NULL, '', 'Traveler''s Log tab gate: AdventureJournal PC 104831 -> WSExpr 38537 -> WS[21379] > 1. Retail value: 39.'),
 (22847, 1, NULL, NULL, '', 'Delves Season 1 Journey unlock gate: Covenant.db2 ID 36 RequiredPlayerConditionID=150464 -> ModifierTree 428532 -> PlayersRealmWorldState(22847)==1'),
 (29511, 5, NULL, NULL, '', 'Current Mythic+ season index for Midnight S1 gates.'),
 (29512, 4, NULL, NULL, '', 'Current DelvesSeasonID for Midnight S1 gates.'),
@@ -30,5 +31,5 @@ INSERT INTO `world_state` (`ID`, `DefaultValue`, `MapIDs`, `AreaIDs`, `ScriptNam
 -- 3) Verify after changes
 SELECT `ID`, `DefaultValue`, `Comment`
 FROM `world_state`
-WHERE `ID` IN (17742, 18233, 18448, 22847, 29511, 29512, 29609, 30924, 31021, 31023, 31024, 31025)
+WHERE `ID` IN (17742, 18233, 18448, 21379, 22847, 29511, 29512, 29609, 30924, 31021, 31023, 31024, 31025)
 ORDER BY `ID`;
